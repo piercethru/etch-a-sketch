@@ -1,0 +1,18 @@
+.container {
+    display: flex;
+    width: 100vw;
+    height: 100vw;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    flex: 1;
+}
