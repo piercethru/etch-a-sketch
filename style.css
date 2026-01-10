@@ -16,3 +16,8 @@
     background-color: white;
     flex: 1;
 }
+
+.change {
+    display: flex;
+    justify-content: flex-end;
+}

@@ -2,29 +2,46 @@ function createGrid(number) {
     const container = document.querySelector(".container");
 
     for (let i = 0; i < number; i++) {
-        const row = document.createElement("div")
-        row.classList.add("row")
+        const row = document.createElement("div");
+        row.classList.add("row");
         for (let j = 0; j < number; j++) {
-            const column = document.createElement("div")
-            column.classList.add("column")
-            row.appendChild(column)
+            const column = document.createElement("div");
+            column.classList.add("column");
+            column.addEventListener('mouseenter', hoverTrail)
+            row.appendChild(column);
         }
-        container.appendChild(row)
+        container.appendChild(row);
     }
 }
 
-function hoverTrail() {
-    column.style.backgroundColor = "black";
+function removeGrids(){
+    console.log("check")
+    const container = document.querySelector(".container")
+    container.innerHTML = ''
+}
+
+function hoverTrail(e) {
+
+    const randomR = Math.floor(Math.random() * 256);
+    const randomG = Math.floor(Math.random() * 256);
+    const randomB = Math.floor(Math.random() * 256);
+    
+    e.target.style.backgroundColor = `rgb(${randomR}, ${randomG}, ${randomB})`;
 }
 
 function changeGrids() {
-    alert("")
+    while (true){
+    let number = prompt("Number of grids:");
+        if (number > 0 && number < 101) {
+            removeGrids()
+            createGrid(number);
+            break;
+        }
+    }
+    
 }
 
-const grid = document.querySelectorAll(".column");
+const btn = document.querySelector(".adjust");
+btn.onclick = changeGrids
 
-grid.forEach((column) => {
-    column.addEventListener('mouseenter', hoverTrail)
-})
-
-createGrid(6)
+createGrid(16)
